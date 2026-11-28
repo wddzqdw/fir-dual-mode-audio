@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>双模式音频滤波演示系统框图</title>
+<style>
+  body { margin: 0; background: white; }
+  svg { display: block; width: min(100%, 900px); height: auto; }
+  text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor: middle; fill: #17334d; }
+  .label { font-size: 23px; font-weight: 700; }
+  .detail { font-size: 19px; }
+  .note { font-size: 17px; }
+  .node { fill: #f0f5fa; stroke: #294863; stroke-width: 1.7; }
+  .verify { fill: #e1edf9; stroke-width: 2; }
+  .arrow { fill: none; stroke: #294863; stroke-width: 1.8; marker-end: url(#audio-arrow); }
+</style>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="606" viewBox="0 0 900 606"
+     role="img" aria-labelledby="audio-title audio-desc">
+  <title id="audio-title">双模式音频滤波演示系统框图</title>
+  <desc id="audio-desc">界面接收录音或音频文件。预处理所得定点音频用于软件参考计算和电路仿真。两种模式的输出逐样本核对通过后，绘制功率谱并回放电路输出。</desc>
+  <defs>
+    <marker id="audio-arrow" viewBox="0 0 9 8" refX="8.5" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 9 4 L 0 8 Z" fill="#294863"/>
+    </marker>
+  </defs>
+  <rect width="900" height="606" fill="white"/>
+
+  <path class="arrow" d="M 450 92 V 119"/>
+  <path class="arrow" d="M 395 206 V 224 Q 395 232 387 232 H 242 Q 234 232 234 240 V 262"/>
+  <path class="arrow" d="M 505 206 V 224 Q 505 232 513 232 H 658 Q 666 232 666 240 V 262"/>
+  <path class="arrow" d="M 234 354 V 368 Q 234 376 242 376 H 387 Q 395 376 395 384 V 406"/>
+  <path class="arrow" d="M 666 354 V 368 Q 666 376 658 376 H 513 Q 505 376 505 384 V 406"/>
+  <path class="arrow" d="M 338 480 V 498 Q 338 506 330 506 H 242 Q 234 506 234 514 V 532"/>
+  <path class="arrow" d="M 562 480 V 498 Q 562 506 570 506 H 658 Q 666 506 666 514 V 532"/>
+  <path class="arrow" d="M 260 164 H 37 Q 29 164 29 172 V 552 Q 29 560 37 560 H 50"/>
+  <text class="note" x="145" y="153">定点输入样本</text>
+  <text class="note" x="450" y="509">两种模式均核对通过</text>
+
+  <g>
+    <rect class="node" x="260" y="18" width="380" height="74" rx="8"/>
+    <text class="label" x="450" y="48">音频交互界面</text>
+    <text class="detail" x="450" y="75">麦克风录音或导入文件 · 原音试听与保存</text>
+  </g>
+  <g>
+    <rect class="node" x="260" y="119" width="380" height="87" rx="8"/>
+    <text class="label" x="450" y="151">音频预处理</text>
+    <text class="detail" x="450" y="181">取首声道 · 统一至 8000 赫兹 · 16 位量化</text>
+  </g>
+  <g>
+    <rect class="node" x="50" y="262" width="368" height="92" rx="8"/>
+    <text class="label" x="234" y="293">MATLAB 定点参考计算</text>
+    <text class="detail" x="234" y="321">复用两组量化系数</text>
+    <text class="detail" x="234" y="344">得到低通与高通参考序列</text>
+  </g>
+  <g>
+    <rect class="node" x="482" y="262" width="368" height="92" rx="8"/>
+    <text class="label" x="666" y="293">ModelSim 电路仿真</text>
+    <text class="detail" x="666" y="321">复用 16 阶双模式滤波电路</text>
+    <text class="detail" x="666" y="344">先低通后高通 · 每轮分别复位</text>
+  </g>
+  <g>
+    <rect class="node verify" x="260" y="406" width="380" height="74" rx="8"/>
+    <text class="label" x="450" y="436">逐样本一致性核对</text>
+    <text class="detail" x="450" y="463">比较各模式的序列长度与整数样本值</text>
+  </g>
+  <g>
+    <rect class="node" x="50" y="532" width="368" height="60" rx="8"/>
+    <text class="label" x="234" y="558">滤波前后功率谱密度对比</text>
+    <text class="note" x="234" y="581">分别绘制低通图与高通图</text>
+  </g>
+  <g>
+    <rect class="node" x="482" y="532" width="368" height="60" rx="8"/>
+    <text class="label" x="666" y="558">滤波后音频试听</text>
+    <text class="note" x="666" y="581">分别播放低通与高通电路输出</text>
+  </g>
+</svg>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# 仿真工作库、日志和波形
+work/
+transcript
+*.wlf
+*.mti
+*.mpf
+modelsim.ini
+/evidence/modelsim/*
+!/evidence/modelsim/.gitkeep
+/evidence/audio/
+
+# 本地录音和编辑器临时文件
+*.wav
+!/data/audio/dual_tone_500_3000.wav
+!/data/audio/linear_sweep_200_3600.wav
+*.asv
+*.autosave
+~$*
+*.tmp

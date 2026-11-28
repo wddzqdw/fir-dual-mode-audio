@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>高低通可切换滤波器的运算流程</title>
+<style>body{margin:0;background:white}.diagram{overflow-x:auto}svg{display:block;min-width:760px;font-family:"Microsoft YaHei",sans-serif}text{fill:#172c43;text-anchor:middle;font-size:19px}.edge{fill:none;stroke:#435b73;stroke-width:2;marker-end:url(#fir-flow-arrow)}.box{stroke:#294863;stroke-width:1.7;fill:#f0f5fa}.small{font-size:16px}@media print{svg{min-width:0;max-width:100%;height:auto}.diagram{overflow:visible}}</style>
+<div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" viewBox="0 0 760 480" role="img" aria-labelledby="fir-flow-title fir-flow-desc">
+<title id="fir-flow-title">高低通可切换滤波器的运算流程</title><desc id="fir-flow-desc">按模式选取系数并计算乘加结果，时钟上升沿根据同步复位信号决定清零还是锁存输出并更新历史。</desc>
+<defs><marker id="fir-flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#435b73"/></marker></defs>
+<rect width="760" height="480" fill="white"/>
+<path class="edge" d="M332 84V112"/>
+<path class="edge" d="M332 172V204"/>
+<path class="edge" d="M332 252V280"/>
+<path class="edge" d="M332 352V388"/>
+<path class="edge" d="M456 316H512"/>
+<path fill="none" stroke="#435b73" stroke-width="2" d="M608 348V452Q608 460 600 460H96Q88 460 88 452V412"/>
+<path class="edge" d="M136 412H56Q48 412 48 404V60Q48 52 56 52H144"/>
+<circle cx="88" cy="412" r="3.5" fill="#435b73"/>
+<rect class="box" x="144" y="20" width="376" height="64" rx="6"/>
+<rect class="box" x="144" y="112" width="376" height="60" rx="6"/>
+<rect class="box" x="176" y="204" width="312" height="48" rx="24"/>
+<polygon class="box" points="332,280 456,316 332,352 208,316"/>
+<rect class="box" x="512" y="284" width="192" height="64" rx="6"/>
+<rect class="box" x="136" y="388" width="392" height="48" rx="6"/>
+<text x="332" y="47">依据模式选择一组滤波系数</text>
+<text x="332" y="70" class="small">模式 0 选低通，模式 1 选高通</text>
+<text x="332" y="139">计算 17 项乘加结果</text>
+<text x="332" y="160" class="small">使用当前输入和前 16 个历史样本</text>
+<text x="332" y="234">时钟上升沿</text>
+<text x="332" y="322" class="small">同步复位有效？</text>
+<text x="608" y="310">清零输出寄存器</text>
+<text x="608" y="333">和输入延迟链</text>
+<text x="332" y="418">锁存乘加结果，同时更新输入历史</text>
+<text x="481" y="305" class="small">是</text>
+<text x="355" y="375" class="small">否</text>
+</svg></div></html>
